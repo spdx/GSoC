@@ -30,9 +30,7 @@ Should you have questions please do not hesitate to contact one of the mentors d
 
 ## Current project ideas
 
-<!--
-You can find the project ideas for this year's program [here]().
--->
+See the [proposed project ideas for 2027](2027_ideas.md).
 
 ## Past projects and project ideas
 
