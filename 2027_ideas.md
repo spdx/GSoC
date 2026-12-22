@@ -1,6 +1,6 @@
 # 2027 project ideas
 
-## AI-assisted diagnostics for SPDX 3
+## SPDX 3 validation rules and SARIF diagnostics
 
 ### Motivation
 
@@ -12,30 +12,31 @@ for `software_sbomType`, which the schema expects to be an array.
 
 ### Project idea
 
-Build a tool that uses the existing [SPDX 3 validators][validation] to explain
-JSON Schema and SHACL failures. It would point to the affected field or object,
-group errors with a shared cause, and link to the relevant rule for the SPDX
-version being checked. The first version would target SPDX 3.0.1.
+Improve the rules behind [SPDX 3 validation][validation] and make failures
+easier to act on. The first demo would define one constraint in the model or a
+companion rules file and use `spec-parser` to generate a validation artifact
+such as a SHACL shape. Valid and invalid examples would check that
+`spdx3-validate` applies the rule as intended.
 
-A deterministic rule could suggest wrapping a valid scalar value in an array
-when the schema requires one. For cases like several errors caused by a broken
-reference, a language model could use the validator output and relevant spec
-text to explain the likely cause. When the document lacks information needed
-for a fix, the tool would ask for that information.
+For JSON Schema and SHACL findings, `spdx3-validate` would report the rule ID,
+the affected SPDX object or field, and a plain-language message. It would also
+export the same findings as SARIF so CI and other tools can consume them.
+The CLI and the existing SPDX online validator could display the same
+diagnostics.
 
-The tool would show suggested changes as a reviewable diff and rerun
-validation on the candidate document. The CI integration would report the
-result for the author to review.
+The validation and reporting pipeline would run in CI without a model. A
+small local model could be evaluated later as an optional way to explain
+findings, using the reported rule and relevant specification text.
 
 ### Expected outcomes
 
-- A local CLI that reports the affected JSON field or SPDX object, the
-  relevant spec rule, and a suggested fix when the input supports one.
-- A pilot in one SPDX CI workflow that shows developers where to start when
-  validation fails.
-- A benchmark of known failures and fixes that compares rules-only and
-  AI-assisted diagnostics by root-cause accuracy, repair success, and
-  unrelated edits.
+- An end-to-end example showing how a validation rule reaches the generated
+  artifacts and is applied by `spdx3-validate`.
+- Clear CLI diagnostics and SARIF reports with stable rule IDs and source
+  locations when available.
+- A CI pilot that consumes the SARIF output and shows developers where to start
+  when validation fails.
+- A demonstration of the same diagnostics in the SPDX online validator.
 
 ### Discussion
 
